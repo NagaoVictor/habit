@@ -28,7 +28,7 @@ static void disable_raw_mode(void) {
 }
 
 static int pca_write_reg(int fd, uint8_t reg, uint8_t val) {
-    uint8_t buf = { reg, val };
+    uint8_t buf[] = { reg, val };
     return (write(fd, buf, 2) == 2) ? 0 : -1;
 }
 

@@ -12,7 +12,7 @@ void enable_raw_mode(){
 
   newt.c_lflag &= ~(ICANON | ECHO);
   newt.c_cc[VMIN] = 1; // key by key
-  newt.c_cc[VTIME] = 0; // No timeout
+  newt.c_cc[VTIME] = 1; // No timeout
   
   tcsetattr(STDIN_FILENO, TCSANOW, &newt); // TCSANOW allow change the settings without wait the data queue  
 }
